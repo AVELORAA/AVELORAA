@@ -1,15 +1,21 @@
-<div align="center">
-  <img src="./banner.jpg" alt="AVELORA Banner" width="100%">
-</div>
+# Smart Resource Allocation & Matching Engine
 
-### Software Engineer | Full-Stack Web & Applied AI
+AI-powered priority ranking and resource matching engine for smart logistics and surplus redistribution.
 
-Building scalable systems, intelligent web solutions, and clean code architectures.
+## Overview
+This module evaluates incoming resource batches against beneficiary demand nodes using a weighted scoring model that balances:
+- **Expiration Urgency (40%):** Prioritizes time-sensitive items to reduce waste.
+- **Geographic Proximity (30%):** Uses the Haversine formula to calculate real distance in kilometers.
+- **Beneficiary Urgency (20%):** Factors in node criticality level (1 to 5).
+- **Demand Fulfillment (10%):** Measures how effectively a batch addresses required volume.
 
----
+## Project Structure
+- `matcher.py` — Core data models, Haversine distance calculation, weighted scoring, and allocation ranking logic.
+- `api.py` — FastAPI service exposing `/health` and `/rank` endpoints.
+- `test_matcher.py` — Automated unit tests for distance and ranking behavior.
+- `requirements.txt` — Python dependencies.
 
-#### Core Technologies & Tools
-* **Languages:** Python, PHP, JavaScript, SQL, HTML5, CSS3
-* **AI & Data Science:** Scikit-Learn, Pandas, BeautifulSoup, Ontology & Knowledge Representation
-* **Web & Databases:** WordPress, MySQL, REST APIs, LocalWP, XAMPP
-* **Cloud & DevOps:** Google Cloud Platform (GCP), Git, GitHub, Figma
+## Setup & Usage
+Install dependencies:
+```bash
+pip install -r requirements.txt
